@@ -213,7 +213,7 @@ export function ItemExplorer({ title, description, categories, initialCategorySl
                 この分類を表示
               </button>
             </div>
-            <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+            <div className="grid gap-3 xl:grid-cols-2 2xl:grid-cols-3">
               {categoryItems.map((item) => {
                 const active = item.slug === activeItemSlug;
                 const categoryPath = getItemCategoryChain(item.categoryId).map((entry) => entry.name).join(" / ");
