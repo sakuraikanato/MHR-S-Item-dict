@@ -5,12 +5,12 @@ import { error, ok } from "./shared";
 import { itemRoutes } from "./items";
 import { monsterRoutes } from "./monsters";
 
-export const apiRoutes = new Hono();
+export const apiRoutes = new Hono()
 
-apiRoutes.get("/health", (c) => c.json(ok({ status: "ok" })));
-apiRoutes.route("/items", itemRoutes);
-apiRoutes.route("/monsters", monsterRoutes);
-apiRoutes.route("/auth", authRoutes);
-apiRoutes.route("/developer", developerRoutes);
+.get("/health", (c) => c.json(ok({ status: "ok" })))
+.route("/items", itemRoutes)
+.route("/monsters", monsterRoutes)
+.route("/auth", authRoutes)
+.route("/developer", developerRoutes)
 
-apiRoutes.notFound((c) => c.json(error("NOT_FOUND", "データが見つかりません"), 404));
+.notFound((c) => c.json(error("NOT_FOUND", "データが見つかりません"), 404));

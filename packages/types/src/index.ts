@@ -299,6 +299,8 @@ export const monsterCategories: MonsterCategory[] = [
   { id: 1, name: "大型モンスター", slug: "large-monster", parentId: null, displayOrder: 1, isVisible: true },
   { id: 2, name: "小型モンスター", slug: "small-monster", parentId: null, displayOrder: 2, isVisible: true },
   { id: 3, name: "古龍", slug: "elder-dragon", parentId: null, displayOrder: 3, isVisible: true },
+  { id: 4, name: "テスト", slug: "test", parentId: null, displayOrder: 4, isVisible: true },
+  { id: 5, name: "テストあ", slug: "atest", parentId: 4, displayOrder: 4, isVisible: true }
 ];
 
 export const monsters: Monster[] = [

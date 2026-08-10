@@ -1,8 +1,8 @@
-import { boolean, int, mysqlTable, text } from "drizzle-orm/mysql-core";
+import { boolean, int, mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
-  username: text("username").notNull().unique(),
+  username: varchar("username", { length: 255 }).notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   role: text("role").notNull(),
   tokenVersion: int("token_version").notNull().default(1),

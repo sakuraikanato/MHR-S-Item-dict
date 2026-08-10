@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { client } from "@/lib/client";
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 const defaultApiBaseUrl = "http://localhost:8000";
@@ -17,17 +18,20 @@ export function DeveloperLoginForm() {
     setMessage(null);
 
     try {
-      const response = await fetch(`${(apiBaseUrl || defaultApiBaseUrl)}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ username, password }),
-      });
+      // const response = await fetch(`${(apiBaseUrl || defaultApiBaseUrl)}/api/auth/login`, {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   credentials: "include",
+      //   body: JSON.stringify({ username, password }),
+      // });
+      console.log({username, password})
 
-      const payload = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+      const response = await client.api.auth.login.$post({json: {username: username, password: password}});
+      const data = await response.json();
+      console.log(data)
 
       if (!response.ok) {
-        setMessage(payload?.error?.message ?? "ログインに失敗しました。");
+        setMessage(data?.error?.message ?? "ログインに失敗しました。");
         return;
       }
 

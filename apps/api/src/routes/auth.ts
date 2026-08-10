@@ -6,10 +6,11 @@ import { cookieName } from "../auth/token";
 import { authMiddleware } from "../auth/auth-middleware";
 import { error, ok } from "./shared";
 
-export const authRoutes = new Hono();
+export const authRoutes = new Hono()
 
-authRoutes.post("/login", async (c) => {
+.post("/login", async (c) => {
   const body = await c.req.json().catch(() => null);
+  console.log(body)
   const result = loginSchema.safeParse(body);
 
   if (!result.success) {
@@ -31,9 +32,9 @@ authRoutes.post("/login", async (c) => {
   });
 
   return c.json(ok({ user: session.user }));
-});
+})
 
-authRoutes.get("/me", authMiddleware, (c) => {
+.get("/me", authMiddleware, (c) => {
   return c.json(
     ok({
       user: {

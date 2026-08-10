@@ -5,15 +5,15 @@ import { developerDeleteTokenEnv, developerUserCreateTokenEnv } from "../auth/to
 import { userRepository } from "../repositories/user-repository";
 import { error, ok } from "./shared";
 
-export const developerRoutes = new Hono();
+export const developerRoutes = new Hono()
 
-developerRoutes.use("*", authMiddleware);
+.use("*", authMiddleware)
 
-developerRoutes.get("/users", async (c) => {
+.get("/users", async (c) => {
   return c.json(ok(await userRepository.listUsers()));
-});
+})
 
-developerRoutes.post("/users", async (c) => {
+.post("/users", async (c) => {
   const body = await c.req.json().catch(() => null);
   const result = developerUserCreateSchema.safeParse(body);
 
@@ -27,9 +27,9 @@ developerRoutes.post("/users", async (c) => {
 
   const user = await userRepository.createDeveloperUser(result.data.username, result.data.password);
   return c.json(ok({ user }));
-});
+})
 
-developerRoutes.delete("/users/:id", async (c) => {
+.delete("/users/:id", async (c) => {
   const body = await c.req.json().catch(() => null);
   const result = deleteRequestSchema.safeParse(body);
 

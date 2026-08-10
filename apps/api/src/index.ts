@@ -1,10 +1,14 @@
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { apiRoutes } from "./routes";
 
-const app = new Hono();
+const app = new Hono()
 
-app.route("/api", apiRoutes);
-app.get("/", (c) => c.json({ data: { service: "mhr-s-item-dict-api" }, error: null }));
+.use("*", cors({
+  origin: "*"
+}))
+.route("/api", apiRoutes)
+.get("/", (c) => c.json({ data: { service: "mhr-s-item-dict-api" }, error: null }))
 
 if (import.meta.main) {
   Bun.serve({
@@ -13,4 +17,5 @@ if (import.meta.main) {
   });
 }
 
+export type AppType = typeof app
 export default app;

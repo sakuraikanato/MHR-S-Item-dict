@@ -1,3 +1,6 @@
+# db_data
+**/mysql-data/
+
 # dependencies (bun install)
 node_modules
 
