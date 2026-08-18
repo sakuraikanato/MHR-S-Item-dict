@@ -1,6 +1,11 @@
 import { hashPassword, verifyPassword } from "../auth/password";
 import type { AuthenticatedUser } from "../auth/auth-types";
 
+import db from "api/db";
+import { users as db_users } from "api/db/schema";
+import { eq } from "drizzle-orm";
+
+
 interface StoredUser extends AuthenticatedUser {
   passwordHash: string;
   isActive: boolean;
@@ -29,8 +34,9 @@ const resolveUsers = async () => [...(await usersPromise)];
 
 export const userRepository = {
   async findDeveloperByUsername(username: string) {
-    const users = await resolveUsers();
-    return users.find((user) => user.username === username && user.isActive) ?? null;
+
+    const user = await db.select().from(db_users).where(eq(db_users.username, username));
+    return user[0];
   },
   async validatePassword(username: string, password: string) {
     const user = await this.findDeveloperByUsername(username);
@@ -42,37 +48,37 @@ export const userRepository = {
     return valid ? user : null;
   },
   async listUsers() {
-    const users = await resolveUsers();
+    const users = await db.select().from(db_users);
     return users.map(({ passwordHash, ...rest }) => rest);
   },
   async createDeveloperUser(username: string, password: string) {
-    const users = await usersPromise;
     const passwordHash = await hashPassword(password);
-    const nextId = Math.max(0, ...users.map((user) => user.id)) + 1;
 
-    const user: StoredUser = {
-      id: nextId,
-      username,
-      passwordHash,
-      role: "developer",
-      tokenVersion: 1,
-      isActive: true,
-    };
+    await db.insert(db_users).values({
+      username: username, 
+      passwordHash: passwordHash, 
+      role: "developer", 
+    })
 
-    users.push(user);
+    const user = await this.findDeveloperByUsername(username)
     const { passwordHash: _passwordHash, ...rest } = user;
     return rest;
   },
   async deactivateUser(userId: number) {
-    const users = await usersPromise;
-    const user = users.find((entry) => entry.id === userId);
+    const users = await db.select().from(db_users).where(eq(db_users.id, userId));
+    let user = users[0];
     if (!user) {
       return null;
     }
 
-    user.isActive = false;
-    user.tokenVersion += 1;
-    const { passwordHash: _passwordHash, ...rest } = user;
-    return rest;
+    try {
+      await db.update(db_users).set({isActive: false, tokenVersion: user.tokenVersion + 1})
+      user.isActive = false;
+      user.tokenVersion += 1;
+      const { passwordHash: _passwordHash, ...rest } = user;
+      return rest;
+    } catch {
+      return null;
+    }
   },
 };

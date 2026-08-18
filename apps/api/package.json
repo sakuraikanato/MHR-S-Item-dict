@@ -10,6 +10,7 @@
     "@mhr/types": "workspace:*",
     "@mhr/validation": "workspace:*",
     "argon2": "^0.45.1",
+    "camelcase-keys": "^10.0.2",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "hono": "^4.13.0",
